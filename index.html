@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NTSRL 自主學習 成果網頁</title>
+    <style>
+        /* 載入粉圓體 (開源字體) */
+        @font-face {
+            font-family: 'jf-openhuninn';
+            src: url('https://cdn.jsdelivr.net/gh/justfont/open-huninn-font@1.1/font/jf-openhuninn-1.1.ttf');
+        }
+
+        :root {
+            --primary: #63B3A6;
+            --secondary: #FEB47B;
+            --accent-purple: #9D77C9;
+            --font-main: 'jf-openhuninn', 'Noto Sans TC', sans-serif;
+            --bg-color: #F7FBFA;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: var(--font-main); 
+            background-color: var(--bg-color);
+            color: #444;
+            background-image: 
+                radial-gradient(circle at 90% 10%, rgba(99, 179, 166, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 10% 90%, rgba(254, 180, 123, 0.08) 0%, transparent 25%),
+                linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .hero-section {
+            width: 100%;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            border-bottom: 6px solid var(--primary);
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 1200px;
+            height: auto;
+            display: block;
+            background-color: #eee; 
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .site-header h1 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        nav button {
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            background: white;
+            color: var(--primary);
+            font-family: var(--font-main);
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        nav button.active {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .viewer-box {
+            background: white;
+            padding: 15px;
+            border-radius: 30px;
+            border: 8px solid white;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        .iframe-aspect {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .iframe-aspect iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: none;
+        }
+
+        .display-title {
+            text-align: center;
+            padding: 20px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .selection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .item-card {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            text-align: center;
+            border: 3px solid #f0f0f0;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 70px;
+            font-weight: bold;
+        }
+
+        .item-card:hover { border-color: var(--secondary); transform: translateY(-5px); }
+        .item-card.active { border-color: var(--primary); background: #F1FAF9; color: var(--primary); }
+
+        /* 分頁隱藏邏輯 */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        footer { text-align: center; padding: 60px; color: #999; }
+    </style>
+</head>
+<body>
+
+    <section class="hero-section">
+        <img src="image_71fafd.jpg" alt="封面載入中...請確認檔案在同資料夾" class="hero-image">
+    </section>
+
+    <div class="main-container">
+        <header class="site-header">
+            <h1>NTSRL 自主學習 成果展示</h1>
+        </header>
+
+        <nav>
+            <button class="active" onclick="switchTab('videos', this)">各校自主學習影片</button>
+            <button onclick="switchTab('journals', this)">NTSRL 季刊</button>
+        </nav>
+
+        <div id="videos" class="tab-content active">
+            <div class="viewer-box">
+                <div class="iframe-aspect">
+                    <iframe id="vPlayer" src="https://drive.google.com/file/d/1kGGCTVX8lmTENr52LAP9HgUwebcXsRkM/preview" allow="autoplay"></iframe>
+                </div>
+                <div id="vTitle" class="display-title">✨ 90秒前導片</div>
+            </div>
+            <div class="selection-grid" id="vList"></div>
+        </div>
+
+        <div id="journals" class="tab-content">
+            <div class="viewer-box">
+                <div class="iframe-aspect">
+                    <iframe id="jPlayer" src="https://drive.google.com/file/d/1Pi1uv7xE5pkD1lBGPUnbiAOEdXa3xGak/preview"></iframe>
+                </div>
+                <div id="jTitle" class="display-title">📖 202602新北NTSRL冬季號</div>
+            </div>
+            <div class="selection-grid" id="jList"></div>
+        </div>
+    </div>
+
+    <footer>© 2026 NTSRL 自主學習社群</footer>
+
+    <script>
+        const videoData = [
+            { name: "90秒前導片", id: "1kGGCTVX8lmTENr52LAP9HgUwebcXsRkM" },
+            { name: "北歐參訪記錄", id: "1U37G-di7EcXh9SvavNBPkrgeQN78-D35" },
+            { name: "福和國中", id: "13t1dpRgRNxUkmzfZo8smkYBUIbMy7-95" },
+            { name: "三重國中", id: "1418PIgL6idNe8KpEJjCaFP6UScZIncgj" },
+            { name: "中山國中", id: "1g8iR6nZetW_pltljcg14ZUYAO5c01nOg" },
+            { name: "中平國中", id: "1gYemQ91-KElGsRi70j5GcdMb0Gr9GMmd" },
+            { name: "石門國中", id: "1GtJf1XlUPxi-AZ8Dg8gzrqr_fBd8Uu14" },
+            { name: "坪林國中", id: "1sZHYVEwDRIap73KzMgRqeOOAmTMLpTYi" },
+            { name: "柑園國中", id: "19wogtFkaCRlanPC1DVkLUIp-VO2oKiFc" },
+            { name: "重慶國中", id: "1TthAB8mBmu6zRdIY7aleDg_otH1sz1Ak" },
+            { name: "徐匯中學", id: "1PJoUbWf1QCLAFzjupFAqGOQfyyj4dkr-" },
+            { name: "桃子腳國中小", id: "1H-3wRHV0-g7kSQpkJ5R_2r_1hVIOjzzN" },
+            { name: "清水國中", id: "1ZN7zdPwdPFuhRUNvdXemjo0k63D12gL7" },
+            { name: "溪崑國中", id: "19-dUINprc_nhwKm6vKfRpTM3kOk1LdPE" },
+            { name: "義學國中", id: "1veYzrmkNZyJ29nW43U7Qke3yS1EPKf48" },
+            { name: "達觀國中", id: "1aORyvyjP5pek6sNOkZmzB6y92Patgpsk" },
+            { name: "漳和國中", id: "1eWEj9SwhpPAhygivWSdskAu4e9NJZBye" }
+        ];
+
+        const journalData = [
+            { name: "202602新北NTSRL冬季號", id: "1Pi1uv7xE5pkD1lBGPUnbiAOEdXa3xGak" },
+            { name: "202601新北NTSRL秋季號", id: "1hhLLqoPSDvSWbKSFD25HmpeIasZGr5aS" },
+            { name: "202508新北NTSRL夏季號", id: "1T3woL14Q3cKZhEtCzs575LJo5dh-DKkL" },
+            { name: "202505新北NTSRL春季號", id: "1Termmnd5mdHw56JvO6txyF_sZOQNYLS1" },
+            { name: "202502新北NTSRL冬季號", id: "1DEk3WrwGN3tC4SqFl70WfOAnZFyg20wR" },
+            { name: "202410新北NTSRL秋季號", id: "1Cuo9hqa8On1KZLPk6EiTsB8UWRsgZDAZ" },
+            { name: "202406新北NTSRL夏季號", id: "10kTrXFy1Xqhddk_ca6HpLHVHczZY3pBY" },
+            { name: "202403新北NTSRL春季號", id: "1EA8e-weZ3cOH-_PHoQusLN_H_Kq4L2xV" },
+            { name: "202311新北NTSRL創刊號", id: "1BK4J2VCx3dzq6FuiP2VZ34z1HcoVJBR0" }
+        ];
+
+        function initGrid(data, listId, playerId, titleId, emoji) {
+            const list = document.getElementById(listId);
+            list.innerHTML = ""; // 確保渲染前清空，避免重複出現
+            data.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = `item-card ${index === 0 ? 'active' : ''}`;
+                card.innerText = item.name;
+                card.onclick = () => {
+                    document.getElementById(playerId).src = `https://drive.google.com/file/d/${item.id}/preview`;
+                    document.getElementById(titleId).innerText = `${emoji} ${item.name}`;
+                    list.querySelectorAll('.item-card').forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                };
+                list.appendChild(card);
+            });
+        }
+
+        function switchTab(id, btn) {
+            // 隱藏所有分頁
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            // 取消所有導覽按鈕選取狀態
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            
+            // 顯示當前選中的分頁與按鈕
+            document.getElementById(id).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // 初始化渲染兩個分頁的清單
+        initGrid(videoData, 'vList', 'vPlayer', 'vTitle', '✨');
+        initGrid(journalData, 'jList', 'jPlayer', 'jTitle', '📖');
+    </script>
+</body>
+</html>
